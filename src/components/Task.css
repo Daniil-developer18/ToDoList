@@ -1,0 +1,305 @@
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  animation: fadeIn 0.2s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.modal-content {
+  background: white;
+  border-radius: 16px;
+  width: 90%;
+  max-width: 500px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 24px 20px;
+  border-bottom: 1px solid #e4e7f0;
+}
+
+.modal-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: #4b5a7a;
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  font-size: 32px;
+  color: #a7afc4;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.2s;
+}
+
+.modal-close:hover {
+  background-color: #f7f8fb;
+  color: #4b5a7a;
+}
+
+.modal-form {
+  padding: 24px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #4b5a7a;
+}
+
+.form-input,
+.form-textarea,
+.form-select {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid #e4e7f0;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+  color: #4b5a7a;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+  background-color: white;
+}
+
+.form-input:focus,
+.form-textarea:focus,
+.form-select:focus {
+  outline: none;
+  border-color: #4b5a7a;
+  box-shadow: 0 0 0 3px rgba(75, 90, 122, 0.1);
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.form-textarea::placeholder {
+  color: #a7afc4;
+}
+
+/* Стилизация для выпадающих списков (select) */
+.form-select {
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M4 6L8 10L12 6' stroke='%234b5a7a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  padding-right: 44px;
+  position: relative;
+}
+
+.form-select:hover {
+  border-color: #4b5a7a;
+  background-color: #f7f8fb;
+}
+
+.form-select:focus {
+  background-color: white;
+}
+
+.form-select:active {
+  border-color: #4b5a7a;
+}
+
+/* Стилизация для option элементов */
+.form-select option {
+  padding: 12px 16px;
+  background-color: white;
+  color: #4b5a7a;
+  font-size: 14px;
+  border: none;
+}
+
+.form-select option:hover {
+  background-color: #f7f8fb;
+}
+
+.form-select option:checked {
+  background-color: #4b5a7a;
+  color: white;
+}
+
+/* Стилизация для первого option (placeholder) */
+.form-select option[value=""] {
+  color: #a7afc4;
+  font-style: italic;
+}
+
+/* Анимация при открытии select */
+.form-select:focus {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(75, 90, 122, 0.15);
+}
+
+.modal-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid #e4e7f0;
+}
+
+.btn-cancel,
+.btn-save {
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: none;
+}
+
+.btn-cancel {
+  background-color: #f7f8fb;
+  color: #4b5a7a;
+}
+
+.btn-cancel:hover {
+  background-color: #e4e7f0;
+}
+
+.btn-save {
+  background-color: #4b5a7a;
+  color: white;
+}
+
+.btn-save:hover {
+  background-color: #3a4759;
+}
+
+.btn-save:active,
+.btn-cancel:active {
+  transform: scale(0.98);
+}
+
+/* Стилизация для input[type="date"] и input[type="time"] */
+.form-input[type="date"],
+.form-input[type="time"] {
+  cursor: pointer;
+}
+
+.form-input[type="date"]::-webkit-calendar-picker-indicator,
+.form-input[type="time"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 0.2s;
+}
+
+.form-input[type="date"]::-webkit-calendar-picker-indicator:hover,
+.form-input[type="time"]::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
+}
+
+.task-content {
+  margin-top: 10px;
+  margin-bottom: 10px;
+  background-color: #dde2ef;
+  font-size: 13px;
+  padding: 10px 20px;
+  border-radius: 5px;
+  transition: 300ms;
+  color: #203767;
+  text-align: left;
+  word-break: break-all;
+  max-height: 100px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.task-content:hover {
+  transition: 300ms;
+  transform: translateY(-5px);
+  cursor: pointer;
+}
+
+.btn-delete {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+.btn-delete:hover {
+  background: linear-gradient(135deg, #c0392b 0%, #a93226 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(231, 76, 60, 0.3);
+}
+
+.char-count {
+  font-size: 12px;
+  color: #a7afc4;
+  text-align: right;
+  margin-top: 4px;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: space-between; /* ✅ Распределяем кнопки */
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.modal-actions .btn-delete {
+  margin-right: auto; /* ✅ Кнопка удаления слева */
+}

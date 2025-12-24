@@ -1,0 +1,203 @@
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-bottom: 24px;
+  padding: 24px 0;
+}
+
+.header__title {
+  font-size: 28px;
+  font-weight: 700;
+  color: #4b5a7a;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.header__main {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.header__date {
+  font-size: 16px;
+  font-weight: 600;
+  color: #4b5a7a;
+  margin: 0;
+  padding: 10px 20px;
+  background-color: #f7f8fb;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  letter-spacing: 0.01em;
+}
+
+.header__actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.header__buttons {
+  display: flex;
+  gap: 12px;
+}
+
+/* Кнопки навигации по неделям */
+.button__back,
+.button__next {
+  padding: 10px 20px;
+  border: 2px solid #e4e7f0;
+  border-radius: 10px;
+  background-color: white;
+  color: #4b5a7a;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 160px;
+  position: relative;
+  overflow: hidden;
+}
+
+.button__back:hover,
+.button__next:hover {
+  border-color: #4b5a7a;
+  background-color: #f7f8fb;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(75, 90, 122, 0.1);
+}
+
+.button__back:active,
+.button__next:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 6px rgba(75, 90, 122, 0.1);
+}
+
+/* Иконки для кнопок навигации */
+.button__back::before {
+  content: "←";
+  margin-right: 8px;
+  font-size: 16px;
+  transition: transform 0.2s ease;
+}
+
+.button__next::after {
+  content: "→";
+  margin-left: 8px;
+  font-size: 16px;
+  transition: transform 0.2s ease;
+}
+
+.button__back:hover::before {
+  transform: translateX(-3px);
+}
+
+.button__next:hover::after {
+  transform: translateX(3px);
+}
+
+/* Кнопка добавления задачи */
+.button__add {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #4b5a7a 0%, #3a4759 100%);
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(75, 90, 122, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.button__add::before {
+  content: "+";
+  margin-right: 8px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.button__add:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(75, 90, 122, 0.3);
+  background: linear-gradient(135deg, #3a4759 0%, #2d3846 100%);
+}
+
+.button__add:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(75, 90, 122, 0.2);
+}
+
+/* Адаптивность для мобильных устройств */
+@media (max-width: 768px) {
+  .header {
+    gap: 16px;
+    padding: 16px 0;
+  }
+
+  .header__title {
+    font-size: 24px;
+  }
+
+  .header__main {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .header__actions {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .header__buttons {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .button__back,
+  .button__next,
+  .button__add {
+    width: 100%;
+    min-width: unset;
+  }
+
+  .header__date {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .header__title {
+    font-size: 20px;
+  }
+
+  .header__date {
+    font-size: 14px;
+    padding: 8px 16px;
+  }
+
+  .button__back,
+  .button__next,
+  .button__add {
+    padding: 10px 16px;
+    font-size: 13px;
+  }
+}

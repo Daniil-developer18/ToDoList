@@ -1,0 +1,63 @@
+.body {
+  background: #f7f8fb;
+  border-radius: 20px;
+  padding: 24px;
+  max-width: 1800px;
+  margin: 0 auto;
+}
+
+.week-grid {
+  display: grid;
+  grid-template-columns: 100px repeat(7, minmax(150px, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+  color: #a7afc4;
+}
+
+.week-label {
+  font-size: 14px;
+  font-weight: 600;
+  align-self: end;
+}
+
+.day-cell {
+  text-align: center;
+}
+
+.day-number {
+  font-size: 18px;
+  font-weight: 600;
+  color: #4b5a7a;
+}
+
+.day-name {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.schedule-grid {
+  display: grid;
+  grid-template-columns: 80px repeat(7, minmax(150px, 1fr));
+  grid-auto-rows: minmax(100px, auto);
+  gap: 0 16px;
+}
+
+.time-cell {
+  font-size: 13px;
+  color: #a7afc4;
+  align-self: start;
+  padding-top: 6px;
+}
+
+.slot-cell {
+  border-bottom: 1px solid #e4e7f0;
+  max-height: 800px;
+}
+.slot-cell:hover {
+  background-color: #00000009;
+}
+
+.month-name {
+  text-transform: capitalize;
+}
